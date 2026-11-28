@@ -13,12 +13,12 @@ Uygulama; yerel kamera akışından veya seçilen görüntü dosyalarından **Ha
 | **Ad Soyad** | Emine Naz Duran |
 | **Öğrenci Numarası** | 235541093 |
 | **Ders** | Nesne Tabanlı Programlama (YMH 219) |
-| **Ödev** | 7. Ödev — OpenCV ile Yüz Algılama ve Tanıma |
+| **Ödev** | OpenCV ile Yüz Algılama ve Tanıma |
 | **Önerilen Depo Adı** | `YMH219-FaceRecognition` |
 
 ---
 
-## Kısa Ekran Kaydı (Demo)
+## Kısa Ekran Kaydı
 
 ![Uygulama Kısa Ekran Kaydı](docs/media/demo_kayit.gif)
 
@@ -114,7 +114,7 @@ YMH219-FaceRecognition/
 ### Visual Studio ile Çalıştırma
 1. Bu depoyu bilgisayarınıza klonlayın:
    ```bash
-   git clone https://github.com/<kullanici-adi>/YMH219-FaceRecognition.git
+   git clone https://github.com/eminenazduran/YMH219-FaceRecognition.git
    cd YMH219-FaceRecognition
    ```
 2. `YMH219-FaceRecognition.sln` çözüm dosyasını Visual Studio ile açın.
