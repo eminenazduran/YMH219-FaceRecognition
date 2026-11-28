@@ -1,0 +1,25 @@
+## Visual Studio & .NET Build Artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+*.tmp
+
+## Rider / VS Code user settings
+.idea/
+.vscode/
+
+## OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## Runtime generated face captures (keep folder structure via .gitkeep)
+Data/DetectedFaces/*.png
+Data/DetectedFaces/*.jpg
+assets/demo_raw/
