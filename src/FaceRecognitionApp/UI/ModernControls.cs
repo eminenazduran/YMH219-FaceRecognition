@@ -134,7 +134,7 @@ public class RoundedButton : Button
             Font,
             rect,
             Enabled ? ForeColor : Theme.TextMuted,
-            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
     }
 }
 
@@ -188,6 +188,49 @@ public class StatusPill : Control
             Font,
             textRect,
             ForeColor,
-            TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
     }
 }
+
+/// <summary>
+/// Koyu tema ile tam uyumlu ListView başlık ve satır çizim yardımcısı.
+/// </summary>
+public static class DarkListViewHelper
+{
+    public static void DrawColumnHeader(object? sender, DrawListViewColumnHeaderEventArgs e)
+    {
+        using var bg = new SolidBrush(Theme.SurfaceElevated);
+        using var border = new Pen(Theme.Border, 1f);
+        e.Graphics.FillRectangle(bg, e.Bounds);
+        e.Graphics.DrawLine(border, e.Bounds.Left, e.Bounds.Bottom - 1, e.Bounds.Right, e.Bounds.Bottom - 1);
+
+        var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix;
+        flags |= e.Header?.TextAlign == HorizontalAlignment.Right
+            ? TextFormatFlags.Right
+            : TextFormatFlags.Left;
+
+        var padded = new Rectangle(e.Bounds.X + 6, e.Bounds.Y, Math.Max(0, e.Bounds.Width - 12), e.Bounds.Height);
+        TextRenderer.DrawText(e.Graphics, e.Header?.Text ?? string.Empty, Theme.BodyBoldFont, padded, Theme.TextSecondary, flags);
+    }
+
+    public static void DrawSubItem(object? sender, DrawListViewSubItemEventArgs e)
+    {
+        bool selected = e.Item?.Selected == true;
+        Color bgColor = selected
+            ? Color.FromArgb(45, 58, 86)
+            : (e.ItemIndex % 2 == 0 ? Theme.ViewportBg : Color.FromArgb(15, 22, 39));
+
+        using var bg = new SolidBrush(bgColor);
+        e.Graphics.FillRectangle(bg, e.Bounds);
+
+        Color textColor = e.Item?.ForeColor ?? Theme.TextPrimary;
+        var flags = TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix;
+        flags |= e.Header?.TextAlign == HorizontalAlignment.Right
+            ? TextFormatFlags.Right
+            : TextFormatFlags.Left;
+
+        var padded = new Rectangle(e.Bounds.X + 6, e.Bounds.Y, Math.Max(0, e.Bounds.Width - 12), e.Bounds.Height);
+        TextRenderer.DrawText(e.Graphics, e.SubItem?.Text ?? string.Empty, Theme.BodyFont, padded, textColor, flags);
+    }
+}
+

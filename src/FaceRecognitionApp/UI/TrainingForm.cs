@@ -110,11 +110,9 @@ public sealed class TrainingForm : Form
             ForeColor = Theme.TextSecondary,
             TextAlign = ContentAlignment.MiddleCenter,
             BackColor = Color.Transparent,
-            Size = new System.Drawing.Size(420, 60),
-            Location = new System.Drawing.Point(40, 180)
+            Dock = DockStyle.Fill
         };
-        leftCard.Controls.Add(_lblCamHint);
-        _lblCamHint.BringToFront();
+        _pbPreview.Controls.Add(_lblCamHint);
 
         _btnToggleCam = new RoundedButton
         {
@@ -162,7 +160,7 @@ public sealed class TrainingForm : Form
 
         var lblRightTitle = new Label
         {
-            Text = "Kişi Etiketi & Veri Seti",
+            Text = "Kişi Etiketi ve Veri Seti",
             Font = Theme.SectionFont,
             ForeColor = Theme.TextPrimary,
             Location = new System.Drawing.Point(16, 14),
@@ -221,8 +219,11 @@ public sealed class TrainingForm : Form
             BackColor = Theme.ViewportBg,
             ForeColor = Theme.TextPrimary,
             BorderStyle = BorderStyle.FixedSingle,
-            MultiSelect = false
+            MultiSelect = false,
+            OwnerDraw = true
         };
+        _lvDataset.DrawColumnHeader += DarkListViewHelper.DrawColumnHeader;
+        _lvDataset.DrawSubItem += DarkListViewHelper.DrawSubItem;
         _lvDataset.Columns.Add("ID", 46);
         _lvDataset.Columns.Add("Etiket / Kişi Adı", 206);
         _lvDataset.Columns.Add("Örnek", 86, HorizontalAlignment.Right);

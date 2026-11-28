@@ -251,16 +251,15 @@ public sealed class MainForm : Form
         };
         _lblEmptyHint = new Label
         {
-            Text = "📷  Kamerayı Başlatın veya Analiz İçin Bir Görüntü Seçin\n\nHaar Cascade yüz algılama ve LBPH yüz tanıma modeli hazır.\nBirden fazla yüz aynı karede otomatik olarak işaretlenir.",
+            Text = "Kamerayı Başlatın veya Analiz İçin Bir Görüntü Seçin\n\nHaar Cascade yüz algılama ve LBPH yüz tanıma modeli hazır.\nBirden fazla yüz aynı karede otomatik olarak işaretlenir.",
             ForeColor = Theme.TextSecondary,
             Font = new Font("Segoe UI", 10.5f),
             TextAlign = ContentAlignment.MiddleCenter,
             Dock = DockStyle.Fill,
-            BackColor = Theme.ViewportBg
+            BackColor = Color.Transparent
         };
+        _pbViewport.Controls.Add(_lblEmptyHint);
         vpContainer.Controls.Add(_pbViewport);
-        vpContainer.Controls.Add(_lblEmptyHint);
-        _lblEmptyHint.BringToFront();
 
         viewportCard.Controls.Add(vpContainer);
         viewportCard.Controls.Add(vpHeader);
@@ -488,8 +487,11 @@ public sealed class MainForm : Form
             BackColor = Theme.ViewportBg,
             ForeColor = Theme.TextPrimary,
             BorderStyle = BorderStyle.FixedSingle,
-            HeaderStyle = ColumnHeaderStyle.Nonclickable
+            HeaderStyle = ColumnHeaderStyle.Nonclickable,
+            OwnerDraw = true
         };
+        _lvDetectedFaces.DrawColumnHeader += DarkListViewHelper.DrawColumnHeader;
+        _lvDetectedFaces.DrawSubItem += DarkListViewHelper.DrawSubItem;
         _lvDetectedFaces.Columns.Add("#", 32);
         _lvDetectedFaces.Columns.Add("Etiket", 140);
         _lvDetectedFaces.Columns.Add("Güven", 76, HorizontalAlignment.Right);
